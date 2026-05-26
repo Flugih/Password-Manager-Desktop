@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/">
+        <file>assets/password.svg</file>
+        <file>assets/settings.svg</file>
+        <file>assets/about.svg</file>
+        <file>assets/globe.svg</file>
+        <file>assets/key.svg</file>
+        <file>assets/lightning.svg</file>
+        <file>assets/lock.svg</file>
+    </qresource>
+</RCC>
