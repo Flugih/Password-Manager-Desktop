@@ -4,6 +4,8 @@
 #include <QObject>
 #include <QQmlEngine>
 
+class AuthRepository;
+
 class AuthViewModel : public QObject
 {
     Q_OBJECT
@@ -12,6 +14,8 @@ public:
     explicit AuthViewModel(QObject *parent = nullptr);
 
 private:
+    AuthRepository* _AuthRepository;
+
     enum Status {
         Unknown = 0,
         Ok = 200,
@@ -21,8 +25,12 @@ private:
         InternalError = 500
     };
 
+    void processLoginFinished(const QString& message, int code) const;
+    void processRegisterFinished(const QString& message, int code) const;
+
 signals:
     void navigateToProfile();
+    void displayMessage(const QString& message);
 
 public slots:
     void login(const QString& username,

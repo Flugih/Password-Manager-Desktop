@@ -15,6 +15,14 @@ Item {
         id: viewModel
     }
 
+    Connections {
+        target:  viewModel
+
+        function onDisplayMessage(message) {
+            banner.show(message)
+        }
+    }
+
     Pane {
         anchors.centerIn: parent
         width: parent.width * 0.5 + 25
@@ -59,9 +67,6 @@ Item {
                 Layout.fillWidth: true
 
                 Text {
-                    horizontalAlignment: Text.AlignLeft
-                    verticalAlignment: Text.AlignVCenter
-
                     text: qsTr("Username")
                     font.pointSize: 10
                 }
@@ -74,15 +79,20 @@ Item {
 
                     fieldPlaceholderText: qsTr("@tagnameusername")
                 }
+
+                // Text {
+                //     Layout.alignment: Qt.AlignRight
+
+                //     text: qsTr("Length: 4 - 24")
+                //     font.pointSize: 8
+                //     color: "#8e8e93"
+                // }
             }
 
             ColumnLayout {
                 Layout.fillWidth: true
 
                 Text {
-                    horizontalAlignment: Text.AlignLeft
-                    verticalAlignment: Text.AlignVCenter
-
                     text: qsTr("Password")
                     font.pointSize: 10
                 }
@@ -95,6 +105,14 @@ Item {
 
                     fieldPlaceholderText: qsTr("*******")
                 }
+
+                // Text {
+                //     Layout.alignment: Qt.AlignRight
+
+                //     text: qsTr("Length: 8 - 32")
+                //     font.pointSize: 8
+                //     color: "#8e8e93"
+                // }
             }
 
             ConfirmButton {
@@ -157,23 +175,19 @@ Item {
 
                     if (usernameValid && passwordValid)
                     {
-                        console.log("all right")
                         viewModel.login(username, password)
                     }
                     else if (!passwordValid && !usernameValid)
                     {
-                        console.log("all bad")
                         usernameInput.wrongAnimation.start()
                         passwordInput.wrongAnimation.start()
                     }
                     else if (!usernameValid)
                     {
-                        console.log("username bad")
                         usernameInput.wrongAnimation.start()
                     }
                     else if (!passwordValid)
                     {
-                        console.log("password bad")
                         passwordInput.wrongAnimation.start();
                     }
                 }

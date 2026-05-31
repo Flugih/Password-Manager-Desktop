@@ -5,8 +5,7 @@ set(CMAKE_AUTORCC ON)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
-find_package(Qt6 REQUIRED COMPONENTS Core)
+find_package(Qt6 REQUIRED COMPONENTS Quick Core)
 find_package(Qt6 REQUIRED COMPONENTS Core)
 
 qt_standard_project_setup(REQUIRES 6.8)
@@ -37,6 +36,8 @@ add_library(core
     STATIC
         core/network/http_client.h
         core/network/http_client.cpp
+        core/config/config.h
+        core/config/config.cpp
 )
 target_include_directories(core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
 target_link_libraries(core
@@ -44,6 +45,7 @@ target_link_libraries(core
         Qt6::Core
         Qt6::Network
 )
+target_link_libraries(core PRIVATE Qt6::Core)
 
 qt_add_library(coreUI STATIC)
 qt_add_qml_module(coreUI
@@ -75,10 +77,10 @@ qt_add_qml_module(featureMain
 
         features/main/components/InfoBlock.qml
         features/main/components/Category.qml
-        QML_FILES
-        QML_FILES features/main/components/NetworkWarning.qml
-        QML_FILES features/main/components/Sidebar.qml
-        QML_FILES features/main/components/SidebarTab.qml
+
+        features/main/components/NetworkWarning.qml
+        features/main/components/Sidebar.qml
+        features/main/components/SidebarTab.qml
 )
 # target_link_libraries(featureMain
 #     PRIVATE
@@ -107,24 +109,41 @@ qt_add_qml_module(featureAuth
         features/auth/view/js/Validate.js
 
     SOURCES
+        features/auth/model/request_data.h
+        features/auth/model/response_data.h
+
+        features/auth/service/dto/login_model.h
+
         features/auth/viewmodel/auth_view_model.h
         features/auth/viewmodel/auth_view_model.cpp
+
+        features/auth/repository/auth_repository.h
+        features/auth/repository/auth_repository.cpp
+
+        features/auth/service/remote/login_source.h
+        features/auth/service/remote/login_source.cpp
+        features/auth/service/remote/base_source.h
+        features/auth/service/remote/base_source.cpp
+
+        features/auth/service/dto/register_model.h
+
+        features/auth/service/remote/register_source.h
+        features/auth/service/remote/register_source.cpp
 )
 target_include_directories(featureAuth # for MOC padla takaya
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}
         ${CMAKE_CURRENT_SOURCE_DIR}/features/auth/viewmodel
 )
-# target_link_libraries(featureAuth
-
-target_link_libraries(featureAuth PRIVATE Qt6::Core)
-#     PRIVATE
-#         Qt6::Core
-#         Qt6::Gui
-#         Qt6::Quick
-#         coreUI
-#         shared
-# )
+target_link_libraries(featureAuth
+    PRIVATE
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Quick
+        core
+        coreUI
+        shared
+)
 
 qt_add_qml_module(featurePasswords
     URI PasswordManager.FeaturePasswords

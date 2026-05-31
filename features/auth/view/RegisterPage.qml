@@ -6,8 +6,22 @@ import PasswordManager.Shared
 import PasswordManager.FeatureAuth
 import PasswordManager.CoreUI
 
+import "js/Validate.js" as Validate
+
 Item {
     id: root
+
+    AuthViewModel {
+        id: viewModel
+    }
+
+    Connections {
+        target:  viewModel
+
+        function onDisplayMessage(message) {
+            banner.show(message)
+        }
+    }
 
     Pane {
         anchors.centerIn: parent
@@ -169,28 +183,55 @@ Item {
                 id: clickButtonAction
 
                 onTriggered: {
-                    // let username = confirmEmailInput.field.text;
-                    // let password = Validate.validateEmail(email);
+                    let name = nameInput.field.text
+                    let username = usernameInput.field.text
+                    let password = passwordInput.field.text
 
-                    //confirmButton.startLoadingAnim()
-                    nameInput.wrongAnimation.start();
-                    usernameInput.wrongAnimation.start();
-                    passwordInput.wrongAnimation.start();
+                    let nameValid = Validate.name(name)
+                    let usernameValid = Validate.username(username)
+                    let passwordValid = Validate.password(password)
 
-                    // if (emailCheck)
-                    // {
-                    //     confirmEmailButton.startLoadingAnim();
-                    //     //UIStateManager.email = email;
-                    //     AuthContext.email = email;
-                    //     //uthRepository.login(email);
-                    //     viewModel.login(email);
-                    // }
-                    // else
-                    // {
-                    //     Validate.playWrongAnimation(confirmEmailInput);
-                    // }
+                    if (usernameValid
+                            && passwordValid
+                            && nameValid)
+                    {
+                        viewModel.registerAccount(name,
+                                                  username,
+                                                  password)
+                    }
+                    else if (!passwordValid
+                             && !usernameValid
+                             && !nameValid)
+                    {
+                        usernameInput.wrongAnimation.start()
+                        passwordInput.wrongAnimation.start()
+                    }
+                    else if (!nameValid)
+                    {
+                        usernameInput.wrongAnimation.start()
+                    }
+                    else if (!usernameValid)
+                    {
+                        usernameInput.wrongAnimation.start()
+                    }
+                    else if (!passwordValid)
+                    {
+                        passwordInput.wrongAnimation.start();
+                    }
                 }
             }
         }
+    }
+
+    InfoDisplay {
+        id: banner
+
+        width: implicitWidth
+
+        backgroungColor: "#fff9db"
+        borderColor: "#ffe066"
+        textColor: "#856404"
+        buttonBackgroundColor: "#ebdca5"
+        buttonTextColor: "#856404"
     }
 }

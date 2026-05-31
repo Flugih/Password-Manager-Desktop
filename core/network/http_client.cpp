@@ -29,7 +29,7 @@ void HTTPClient::sendRequest(RequestTypes type,
         case RequestTypes::POST: return "POST";
         case RequestTypes::GET: return "GET";
         case RequestTypes::PATCH: return "PATCH";
-        case RequestTypes::PUT: return "PATCH";
+        case RequestTypes::PUT: return "PUT";
         case RequestTypes::DELET: return "DELETE";
         default: return "unknw";
         }
@@ -57,6 +57,8 @@ void HTTPClient::sendRequest(RequestTypes type,
     case RequestTypes::GET:
         break;
     case RequestTypes::PATCH:
+        break;
+    case RequestTypes::PUT:
         break;
     case RequestTypes::DELET:
         break;
